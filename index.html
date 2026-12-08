@@ -195,7 +195,7 @@
     }, 3500);
   })();
   </script>
-  <script src="Build/2842b1726d751d4c7aa5dad2d4538b14.loader.js"></script>
+  <script src="Build/182646805c8dc900a625a53b18249519.loader.js"></script>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     // 23/11 : le kit CrazyGames s'initialise AVANT le jeu (la sauvegarde lit son module de donnees des le lancement).
@@ -213,13 +213,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/d7e1ece01f798c582fc57f8e2a877de2.data.unityweb',
+      dataUrl: 'Build/8ab79b924888c13866aca6abb0a9a9e5.data.unityweb',
       frameworkUrl: 'Build/65dd5be4d6706596f9b1488739421544.framework.js.unityweb',
-      codeUrl: 'Build/35a28d4e082abe7b8b51f626c8046ac9.wasm.unityweb',
+      codeUrl: 'Build/a4b5e33e8a5402ab9cbcad59629df2ad.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "08/12 12:51",
+      productVersion: "08/12 12:58",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
