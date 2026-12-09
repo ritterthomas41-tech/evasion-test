@@ -73,7 +73,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 09/12 16:18</div></div>
+  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 09/12 17:27</div></div>
   <!-- 28/11 (SA demande : « une petite animation au chargement pour paraitre moins cheap », idee 1) : la cuillere du jeu tape
        un bloc de brique qui se fissure, eclate en petits cubes, et un nouveau bloc tombe. Dessine en pixels, sans attendre le jeu. -->
   <script>
@@ -229,7 +229,7 @@
     }, 3500);
   })();
   </script>
-  <script src="Build/07a37a6c7943834cb721b5e4d917def1.loader.js"></script>
+  <script src="Build/9a2de6c4cda970c2d072f3ea5f9dee4f.loader.js"></script>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     // 23/11 : le kit CrazyGames s'initialise AVANT le jeu (la sauvegarde lit son module de donnees des le lancement).
@@ -247,13 +247,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/acbc7ba97eae75418cb9b5ec7f428852.data.unityweb',
+      dataUrl: 'Build/356b5b48a10cb6a87aecfcef6194fb89.data.unityweb',
       frameworkUrl: 'Build/65dd5be4d6706596f9b1488739421544.framework.js.unityweb',
-      codeUrl: 'Build/bb61ef7a0bca5edd845adf3ac275ba75.wasm.unityweb',
+      codeUrl: 'Build/972ac97a5eb6d6206be8b8fc95c72ff4.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "09/12 16:18",
+      productVersion: "09/12 17:27",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
