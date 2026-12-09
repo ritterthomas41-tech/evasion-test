@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Spoonbreak</title>
   <script>
+    // 09/12 (SON retour « il y a toujours un bruit qui sature ») : mesure au banc (outils/sonde_son.js) = la sortie du jeu
+    // depassait 1 (jusqu a x3,5) des qu on frappe vite : coups de poing + coups sur la voiture + fouet se superposent.
+    // Un LIMITEUR sur la sortie generale : tout ce que le jeu envoie aux haut-parleurs passe par lui ; les sons ne sont
+    // pas modifies, seuls les pics trop forts sont rabotes au lieu de cracher.
+    (() => {
+      const lim = new WeakMap(), co = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = function (d, ...r) {
+        if (d instanceof AudioDestinationNode) {
+          let c = lim.get(d.context);
+          if (!c) {
+            const ctx = d.context; c = ctx.createDynamicsCompressor();
+            c.threshold.value = -6; c.knee.value = 3; c.ratio.value = 20; c.attack.value = 0.001; c.release.value = 0.15;
+            const g = ctx.createGain(); g.gain.value = Number((location.search.match(/[?&]limgain=([0-9.]+)/) || [])[1] || 0.7);
+            co.call(c, g); co.call(g, d); lim.set(ctx, c);
+          }
+          return co.call(this, c, ...r);
+        }
+        return co.call(this, d, ...r);
+      };
+    })();
+  </script>
+  <script>
     // 08/12 (SA demande : « un mode dedie pour voir la voiture en jeu ») : ?voiture = dehors, devant la voiture de police garee,
     // sans chrono et sans sauvegarde (nosave) ; on deplie le raccourci en parametres de banc AVANT que le jeu lise l adresse
     if (/[?&]voiture(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?depart=n4&nosave&jusquau=11&policebanc&policevue&pos=19.6_12.05_105.6&regard=20.5_12.7_108.2');
@@ -47,7 +69,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 09/12 09:48</div></div>
+  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 09/12 09:54</div></div>
   <!-- 28/11 (SA demande : « une petite animation au chargement pour paraitre moins cheap », idee 1) : la cuillere du jeu tape
        un bloc de brique qui se fissure, eclate en petits cubes, et un nouveau bloc tombe. Dessine en pixels, sans attendre le jeu. -->
   <script>
@@ -221,13 +243,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/34ae0015ac953490e0d1b4e2499391a6.data.unityweb',
+      dataUrl: 'Build/2ceca7c48535fea0e492a0c769222a67.data.unityweb',
       frameworkUrl: 'Build/65dd5be4d6706596f9b1488739421544.framework.js.unityweb',
       codeUrl: 'Build/76681a2104ebae497f8e5bff7bb09fd4.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "09/12 09:48",
+      productVersion: "09/12 09:54",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
