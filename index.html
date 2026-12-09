@@ -6,6 +6,18 @@
   <title>Spoonbreak</title>
   <!-- 09/12 : le limiteur de son est parti dans le code du jeu (Assets/Plugins/Limiteur.jspre) : CrazyGames remplace cette page par la sienne -->
   <script>
+    // 10/12 : un navigateur peut REFUSER la prise de souris (Echap juste avant, page encastree) : sans ce garde-fou, Unity affiche
+    // une fenetre d erreur ; ici le refus est muet, et l ecran « Clique pour jouer » revient tout seul
+    (function () {
+      var vrai = Element.prototype.requestPointerLock; if (!vrai) return;
+      // (le drapeau, lu par CG_SourisRefusee, apprend au jeu que la souris n est PAS prise : sinon il croit la tenir et ne la redemande plus)
+      function refus(e) { console.log('[souris] refusee : ' + (e && e.name)); window.__sourisRefusee = true; }
+      Element.prototype.requestPointerLock = function () {
+        try { var r = vrai.apply(this, arguments); return r && r.catch ? r.catch(refus) : r; } catch (e) { refus(e); }
+      };
+    })();
+  </script>
+  <script>
     // 08/12 (SA demande : « un mode dedie pour voir la voiture en jeu ») : ?voiture = dehors, devant la voiture de police garee,
     // sans chrono et sans sauvegarde (nosave) ; on deplie le raccourci en parametres de banc AVANT que le jeu lise l adresse
     if (/[?&]voiture(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?depart=n4&nosave&jusquau=11&policebanc&policevue&pos=19.6_12.05_105.6&regard=20.5_12.7_108.2');
@@ -48,7 +60,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 10/12 00:29</div></div>
+  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 10/12 00:45</div></div>
   <!-- 28/11 (SA demande : « une petite animation au chargement pour paraitre moins cheap », idee 1) : la cuillere du jeu tape
        un bloc de brique qui se fissure, eclate en petits cubes, et un nouveau bloc tombe. Dessine en pixels, sans attendre le jeu. -->
   <script>
@@ -204,7 +216,7 @@
     }, 3500);
   })();
   </script>
-  <script src="Build/18d15ecad7cec241df969a05e53109f7.loader.js"></script>
+  <script src="Build/1909be8ea8ce06ebcdb311690d34a988.loader.js"></script>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     // 23/11 : le kit CrazyGames s'initialise AVANT le jeu (la sauvegarde lit son module de donnees des le lancement).
@@ -222,13 +234,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/eb777c4fb3efb89fbb6fe9b9a1fe794f.data.unityweb',
-      frameworkUrl: 'Build/4535be52738eb3796a4c03ee5e35edd1.framework.js.unityweb',
-      codeUrl: 'Build/89ea442335c9c89b48b8e19199dc75ef.wasm.unityweb',
+      dataUrl: 'Build/25f92b650cae0f599ba4593b8ea4cf3c.data.unityweb',
+      frameworkUrl: 'Build/9c92294b52eaf946db2c5d0d2e854f5f.framework.js.unityweb',
+      codeUrl: 'Build/9402a5a42a70c20e89ccda06e90b6e2a.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "10/12 00:29",
+      productVersion: "10/12 00:45",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
