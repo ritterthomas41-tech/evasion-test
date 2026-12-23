@@ -205,6 +205,18 @@
       'Break the 3rd wall to unlock robots',
       'Something shiny sometimes hides in your toilet...'
     ];
+    // 23/12 (SA demande) : les astuces de Cellmates vs Guards
+    if (/mode=td|\/td\//.test(location.href)) ASTUCES = [
+      'Dig blocks to pay for your turrets',
+      'Leave no gap: guards break turrets from behind',
+      'You can punch the guards too',
+      'No turrets left? All the guards rush you!',
+      'You cannot place a turret on a guard',
+      'Break through the back wall to escape',
+      'Beat level 1 to unlock the drill',
+      'Beat level 2 to unlock the dynamite',
+      'Dynamite goes right through bulletproof vests'
+    ];
     var el = document.getElementById('astuce'), k = Math.floor(Math.random() * ASTUCES.length);
     el.textContent = ASTUCES[k];
     var minuterie = setInterval(function () {
