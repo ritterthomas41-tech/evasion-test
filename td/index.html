@@ -50,7 +50,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><img id="titre" alt="" hidden><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 23/12 19:08</div></div>
+  <div id="chargement"><img id="titre" alt="" hidden><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 23/12 19:16</div></div>
   <!-- 23/12 (SON choix) : le tower defense s appelle « Cellmates vs Guards » ; Spoonbreak garde son nom partout ailleurs -->
   <script>
     if (/mode=td|\/td\//.test(location.href)) {
@@ -244,13 +244,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/fb471d6cf40501964180de3e3ed2338b.data.unityweb',
+      dataUrl: 'Build/dc50d1e87eba3583442b1396c69849dc.data.unityweb',
       frameworkUrl: 'Build/6a0e1c20391b1811ca057b7f8e557819.framework.js.unityweb',
-      codeUrl: 'Build/0fac32f1c9f5eeaeb244e8d6d1345743.wasm.unityweb',
+      codeUrl: 'Build/5a8da735e098f353d663b69d85b81efa.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "23/12 19:08",
+      productVersion: "23/12 19:16",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
