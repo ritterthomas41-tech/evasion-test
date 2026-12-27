@@ -50,7 +50,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><img id="titre" alt="" hidden><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 27/12 20:26</div></div>
+  <div id="chargement"><img id="titre" alt="" hidden><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 27/12 20:35</div></div>
   <!-- 23/12 (SON choix) : le tower defense s appelle « Cellmates vs Guards » ; Spoonbreak garde son nom partout ailleurs -->
   <script>
     if (/mode=td|\/td\//.test(location.href)) {
@@ -226,7 +226,7 @@
     }, 3500);
   })();
   </script>
-  <script src="Build/a8f59a71c37ec57c4c24f309f8be115a.loader.js"></script>
+  <script src="Build/b325b1bb8aeaa36ded8cae9a9a5f9930.loader.js"></script>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     // 23/11 : le kit CrazyGames s'initialise AVANT le jeu (la sauvegarde lit son module de donnees des le lancement).
@@ -244,13 +244,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/153ab7ab6936e26cbdf516a96f6ab038.data.unityweb',
+      dataUrl: 'Build/d720b70b4926e2cb2b5b659e296f0166.data.unityweb',
       frameworkUrl: 'Build/6a0e1c20391b1811ca057b7f8e557819.framework.js.unityweb',
-      codeUrl: 'Build/f3343f1cb9fe7c0f10742c0452f91bf0.wasm.unityweb',
+      codeUrl: 'Build/094e4cd06858ac4f5c39401e57047c0f.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "27/12 20:26",
+      productVersion: "27/12 20:35",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
