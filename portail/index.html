@@ -48,7 +48,7 @@
     // et quand le navigateur le permet (plein ecran, Android), on verrouille l ecran en paysage au premier toucher
     document.addEventListener('touchend', function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, { once: true });
   </script>
-  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 26/12 10:35</div></div>
+  <div id="chargement"><canvas id="anim" width="120" height="76"></canvas><span>LOADING...</span><div id="barre"></div><div id="astuce"></div><div id="version">v 27/12 09:20</div></div>
   <!-- 28/11 (SA demande : « une petite animation au chargement pour paraitre moins cheap », idee 1) : la cuillere du jeu tape
        un bloc de brique qui se fissure, eclate en petits cubes, et un nouveau bloc tombe. Dessine en pixels, sans attendre le jeu. -->
   <script>
@@ -204,7 +204,7 @@
     }, 3500);
   })();
   </script>
-  <script src="Build/59a9499420857761a36cc65185868ce1.loader.js"></script>
+  <script src="Build/c16d149de52366bf35c0205586032ef4.loader.js"></script>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     // 23/11 : le kit CrazyGames s'initialise AVANT le jeu (la sauvegarde lit son module de donnees des le lancement).
@@ -222,13 +222,13 @@
       } catch (e) { return Promise.resolve(); }
     }
     cgInit().then(function () { return createUnityInstance(canvas, {
-      dataUrl: 'Build/6185ecf0563db355cec3a59ba0c6460a.data.unityweb',
-      frameworkUrl: 'Build/043da58bcc3e76d5c1be665f0578e540.framework.js.unityweb',
-      codeUrl: 'Build/f9a3187f0add8761cf22eb4825148af6.wasm.unityweb',
+      dataUrl: 'Build/0796a2690b6f8abedb26e5fb759f5540.data.unityweb',
+      frameworkUrl: 'Build/ed02e312049662fc0d04440e31ce2155.framework.js.unityweb',
+      codeUrl: 'Build/0d6b3f8a437758bcada94c47ea3d709a.wasm.unityweb',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "Game and Disc",
       productName: "L'Evasion",
-      productVersion: "26/12 10:35",
+      productVersion: "27/12 09:20",
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ? 1.5 : 2),   // 22/11 : 1,5 sur telephone (fluidite)
     }, p => { window.__progres(p); }); })
